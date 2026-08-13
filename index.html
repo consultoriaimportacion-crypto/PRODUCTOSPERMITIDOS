@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Arsenal de Importación CDI — qué productos podemos importar y qué no, con su visto bueno requerido." />
+<meta name="theme-color" content="#0c0908" />
+<title>Arsenal de Importación · CDI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ff:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --cdi:#E8541E; --cdi-2:#F58634; --gold:#e0a83d;
+  --verde-1:#35c46a; --verde-2:#16a34a;
+  --amber-1:#f5b642; --amber-2:#e0a83d;
+  --rojo-1:#f0603c; --rojo-2:#d63a1e;
+  --prohib-1:#c2410c; --prohib-2:#7f1d1d;
+  --radius:22px; --radius-sm:14px; --radius-xs:11px;
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --shadow:0 10px 30px -12px rgba(0,0,0,.5);
+  --shadow-lg:0 30px 60px -20px rgba(0,0,0,.6);
+}
+[data-theme="dark"]{
+  --bg:#0b0907; --bg-2:#0e0b09;
+  --panel:rgba(23,19,16,.72); --panel-2:rgba(30,25,21,.6);
+  --tile:rgba(255,255,255,.028); --tile-h:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.06);
+  --text:#f3efec; --muted:#b1a89f; --faint:#7f766d;
+  --kbd:rgba(255,255,255,.06);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f6f4f1; --bg-2:#efece7;
+  --panel:rgba(255,255,255,.9); --panel-2:rgba(255,255,255,.72);
+  --tile:#ffffff; --tile-h:#ffffff;
+  --line:rgba(24,18,12,.12); --line-2:rgba(24,18,12,.07);
+  --text:#211a14; --muted:#6d635a; --faint:#9a9089;
+  --kbd:rgba(24,18,12,.05);
+  color-scheme:light;
+  --shadow:0 10px 30px -14px rgba(60,40,20,.22);
+  --shadow-lg:0 30px 60px -22px rgba(60,40,20,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--ff);background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 12% -6%,rgba(232,84,30,.14),transparent 60%),
+    radial-gradient(50vw 45vh at 100% 0%,rgba(224,168,61,.10),transparent 55%),
+    var(--bg);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(80% 60% at 50% 0%,#000,transparent 75%);
+}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);
+  background:linear-gradient(var(--bg),rgba(0,0,0,0) 140%);border-bottom:1px solid var(--line-2)}
+.topbar__in{max-width:var(--maxw);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand__mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--cdi-2),var(--cdi));box-shadow:0 6px 18px -6px rgba(232,84,30,.6)}
+.brand__t{display:flex;flex-direction:column;line-height:1.05}
+.brand__t strong{font-size:15px;letter-spacing:.2px}
+.brand__t em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.topbar__sp{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--tile);
+  color:var(--text);display:grid;place-items:center;cursor:pointer;transition:.2s var(--ease)}
+.icon-btn:hover{background:var(--tile-h);transform:translateY(-1px)}
+.ic-moon{display:none}
+[data-theme="dark"] .ic-sun{display:none}[data-theme="dark"] .ic-moon{display:block}
+
+/* hero */
+.hero{padding:46px 0 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--cdi-2);border:1px solid var(--line);background:var(--tile);
+  padding:6px 12px;border-radius:999px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cdi-2);box-shadow:0 0 0 4px rgba(232,84,30,.18)}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 12px;font-weight:800}
+h1 .grad{background:linear-gradient(100deg,var(--cdi-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(15px,1.7vw,18px);max-width:60ch}
+
+/* search */
+.search{margin:26px 0 6px;position:relative}
+.search input{width:100%;padding:18px 18px 18px 54px;font-size:17px;font-family:inherit;color:var(--text);
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;outline:none;transition:.2s var(--ease);box-shadow:var(--shadow)}
+.search input:focus{border-color:var(--cdi);box-shadow:0 0 0 4px rgba(232,84,30,.16)}
+.search svg{position:absolute;left:19px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.search .clr{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:var(--tile);
+  color:var(--muted);width:30px;height:30px;border-radius:9px;cursor:pointer;display:none;place-items:center}
+.search .clr.on{display:grid}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;cursor:pointer;
+  font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--tile);color:var(--muted);
+  transition:.18s var(--ease);user-select:none}
+.chip:hover{background:var(--tile-h);color:var(--text)}
+.chip .sw{width:9px;height:9px;border-radius:50%}
+.chip[data-on="1"]{color:var(--text);border-color:var(--cdi);background:rgba(232,84,30,.10)}
+.chip .n{font-size:11.5px;color:var(--faint);font-weight:700;background:var(--kbd);padding:1px 7px;border-radius:999px}
+
+/* semaforo legend */
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+.leg{padding:14px 15px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--panel-2);position:relative;overflow:hidden}
+.leg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.leg.v::before{background:linear-gradient(var(--verde-1),var(--verde-2))}
+.leg.a::before{background:linear-gradient(var(--amber-1),var(--amber-2))}
+.leg.r::before{background:linear-gradient(var(--rojo-1),var(--rojo-2))}
+.leg.p::before{background:linear-gradient(var(--prohib-1),var(--prohib-2))}
+.leg b{display:flex;align-items:center;gap:8px;font-size:14px}
+.leg .em{font-size:16px}
+.leg small{color:var(--muted);font-size:12.5px;display:block;margin-top:4px}
+
+/* section titles */
+.sec{padding:30px 0 8px}
+.sec h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:10px}
+.sec .hint{color:var(--muted);font-size:13.5px;margin:5px 0 0}
+.count{font-size:12.5px;color:var(--faint);font-weight:600;background:var(--kbd);padding:3px 10px;border-radius:999px}
+
+/* NO ACEPTADOS band */
+.danger{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.dcard{border:1px solid rgba(240,96,60,.35);background:linear-gradient(180deg,rgba(214,58,30,.10),var(--panel-2));
+  border-radius:var(--radius-sm);padding:18px}
+.dcard h3{margin:0 0 6px;font-size:15.5px;display:flex;align-items:center;gap:9px}
+.dcard .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(var(--rojo-1),var(--rojo-2));padding:3px 9px;border-radius:999px}
+.dcard.prohib .tag{background:linear-gradient(var(--prohib-1),var(--prohib-2))}
+.dcard p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.dcard .min{margin-top:10px;font-size:12.5px;color:var(--gold);font-weight:600}
+
+/* message box */
+.msgbox{margin-top:16px;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius-sm);padding:18px;position:relative}
+.msgbox .lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cdi-2)}
+.msgbox p{margin:9px 0 0;font-size:14.5px;color:var(--text);line-height:1.6}
+.copy{position:absolute;top:14px;right:14px;border:1px solid var(--line);background:var(--tile);color:var(--text);
+  font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;transition:.18s var(--ease);display:inline-flex;gap:7px;align-items:center}
+.copy:hover{background:var(--tile-h)}
+.copy.ok{border-color:var(--verde-1);color:var(--verde-1)}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.card{border:1px solid var(--line);background:var(--panel-2);border-radius:var(--radius-sm);padding:0;overflow:hidden;
+  transition:.2s var(--ease);position:relative;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:var(--shadow)}
+.card .bar{height:4px;width:100%}
+.card.v .bar{background:linear-gradient(90deg,var(--verde-1),var(--verde-2))}
+.card.a .bar{background:linear-gradient(90deg,var(--amber-1),var(--amber-2))}
+.card.r .bar{background:linear-gradient(90deg,var(--rojo-1),var(--rojo-2))}
+.card.p .bar{background:linear-gradient(90deg,var(--prohib-1),var(--prohib-2))}
+.card .bd{padding:15px 16px 16px;flex:1;display:flex;flex-direction:column}
+.card h4{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.card .det{margin:7px 0 12px;font-size:13px;color:var(--muted);line-height:1.5}
+.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line)}
+.badge .sw{width:8px;height:8px;border-radius:50%}
+.card.v .badge .sw{background:var(--verde-1)} .card.a .badge .sw{background:var(--amber-1)}
+.card.r .badge .sw{background:var(--rojo-1)} .card.p .badge .sw{background:var(--prohib-1)}
+.status{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.card.v .status{color:var(--verde-1)} .card.a .status{color:var(--amber-2)}
+.card.r .status{color:var(--rojo-1)} .card.p .status{color:var(--prohib-1)}
+.card .more{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.55;border-top:1px dashed var(--line);padding-top:11px;display:none}
+.card.open .more{display:block}
+.card .togg{margin-top:11px;font-size:12px;color:var(--faint);cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:6px;width:fit-content}
+.card .togg:hover{color:var(--cdi-2)}
+.card .togg svg{transition:.2s var(--ease)}
+.card.open .togg svg{transform:rotate(180deg)}
+
+.empty{display:none;text-align:center;padding:50px 20px;color:var(--muted)}
+.empty.on{display:block}
+
+/* verde explainer */
+.vexpl{border:1px solid rgba(53,196,106,.3);background:linear-gradient(180deg,rgba(22,163,74,.08),var(--panel-2));
+  border-radius:var(--radius-sm);padding:18px 20px;margin-top:16px;display:flex;gap:14px;align-items:flex-start}
+.vexpl .ic{font-size:26px;line-height:1}
+.vexpl h3{margin:0 0 5px;font-size:15.5px}
+.vexpl p{margin:0;font-size:13.5px;color:var(--muted)}
+
+/* glosario */
+.glos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.gcard{border:1px solid var(--line);background:var(--tile);border-radius:var(--radius-sm);padding:15px 16px}
+.gcard b{font-size:14px;color:var(--cdi-2)}
+.gcard .full{font-size:12px;color:var(--faint);display:block;margin:2px 0 6px}
+.gcard p{margin:0;font-size:13px;color:var(--muted)}
+
+footer{margin:50px 0 30px;padding-top:24px;border-top:1px solid var(--line-2);color:var(--faint);font-size:12.5px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:900px){
+  .legend{grid-template-columns:repeat(2,1fr)}
+  .danger{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .glos{grid-template-columns:1fr}
+}
+@media(max-width:560px){.legend{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="#top">
+      <span class="brand__mark">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Z" fill="currentColor" opacity=".9"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand__t"><strong>Arsenal de Importación</strong><em>CDI · Ventas / Setters</em></span>
+    </a>
+    <span class="topbar__sp"></span>
+    <button class="icon-btn" id="theme" aria-label="Cambiar tema">
+      <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></g></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot"></span> Guía rápida para el cierre</span>
+    <h1>¿Qué podemos importar<br>y qué <span class="grad">no</span>?</h1>
+    <p class="sub">Escribe el producto que el cliente quiere traer y verás al instante su semáforo: si es libre, si requiere un visto bueno (y de qué entidad), o si no es viable en importación consolidada.</p>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="text" placeholder="Ej: perfume, lavadora, juguete, tenis, cámara…" autocomplete="off" />
+      <button class="clr" id="clr" aria-label="Limpiar"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="chips" id="chips">
+      <span class="chip" data-f="all" data-on="1"><span class="sw" style="background:var(--cdi-2)"></span>Todos <span class="n" id="c-all">0</span></span>
+      <span class="chip" data-f="v"><span class="sw" style="background:var(--verde-1)"></span>Libre <span class="n" id="c-v">0</span></span>
+      <span class="chip" data-f="a"><span class="sw" style="background:var(--amber-1)"></span>Requiere visto bueno <span class="n" id="c-a">0</span></span>
+      <span class="chip" data-f="r"><span class="sw" style="background:var(--rojo-1)"></span>No consolidable <span class="n" id="c-r">0</span></span>
+      <span class="chip" data-f="p"><span class="sw" style="background:var(--prohib-1)"></span>Prohibido <span class="n" id="c-p">0</span></span>
+    </div>
+
+    <div class="legend">
+      <div class="leg v"><b><span class="em">🟢</span> Libre</b><small>Importable sin barreras regulatorias. Todo lo que no aparezca en esta lista.</small></div>
+      <div class="leg a"><b><span class="em">🟡</span> Visto bueno</b><small>Se puede importar, pero necesita una certificación o permiso antes de nacionalizar.</small></div>
+      <div class="leg r"><b><span class="em">🔴</span> No consolidable</b><small>Aranceles altos o regulación sanitaria: solo con contenedor completo (desde $50.000 USD).</small></div>
+      <div class="leg p"><b><span class="em">⛔</span> Prohibido</b><small>Ilegal (contrabando). No se trae bajo ninguna circunstancia.</small></div>
+    </div>
+  </section>
+
+  <!-- NO ACEPTADOS -->
+  <section class="sec" id="no-aceptados">
+    <h2>🚫 Productos que NO aceptamos en consolidado</h2>
+    <p class="hint">Los tres casos que más aparecen en cierre. Aquí no hay zona gris.</p>
+    <div class="danger">
+      <div class="dcard">
+        <h3>Textiles <span class="tag">No consolidable</span></h3>
+        <p>Tenis, calzado, ropa, accesorios. Aranceles muy altos (35–40%) y nacionalización especial. Solo viable con contenedor completo.</p>
+        <div class="min">Inversión mínima: $50.000 USD (mercancía + impuestos + logística)</div>
+      </div>
+      <div class="dcard">
+        <h3>Regulados sanitariamente <span class="tag">No consolidable</span></h3>
+        <p>Alimentos, fármacos, cosméticos, cremas, maquillaje, suplementos. Requieren registro INVIMA y no se consolidan. Solo como importador directo con contenedor completo.</p>
+        <div class="min">Inversión mínima: $50.000 USD</div>
+      </div>
+      <div class="dcard prohib">
+        <h3>Marcas registradas <span class="tag">Prohibido</span></h3>
+        <p>Nike, Adidas, patentes, derechos de autor sin autorización. Es contrabando e ilegal — no hay zona gris. No lo recomendamos bajo ninguna circunstancia.</p>
+        <div class="min">No aplica — riesgo legal</div>
+      </div>
+    </div>
+
+    <div class="msgbox">
+      <button class="copy" id="copyMsg"><svg viewBox="0 0 24 24" width="14" height="14"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Copiar</button>
+      <span class="lbl">Mensaje sugerido para producto restringido</span>
+      <p id="msgText">Ese producto tiene restricciones legales o arancelarias en Colombia que lo hacen inviable para importación consolidada. Para traerlo necesitarías un contenedor completo (inversión desde $50.000 USD). Si tu presupuesto es menor, te ayudo a encontrar productos rentables, 100% legales y sin barreras regulatorias. ¿Tienes otras ideas de producto?</p>
+    </div>
+  </section>
+
+  <!-- CATALOGO -->
+  <section class="sec">
+    <h2>📋 Catálogo de vistos buenos <span class="count" id="shownCount">0</span></h2>
+    <p class="hint">Cada tarjeta indica la entidad que da el visto bueno. Toca “Ver requisito” para el detalle completo.</p>
+
+    <div class="vexpl">
+      <span class="ic">🟢</span>
+      <div>
+        <h3>¿Y lo que está en verde?</h3>
+        <p>La mayoría de productos de consumo <b>sin marca registrada, sin componente eléctrico y sin regulación sanitaria</b> son de importación libre (artículos de hogar, papelería, accesorios plásticos, decoración, etc.). Si no aparece en este catálogo, por defecto es viable — confírmalo con logística antes de prometer plazos.</p>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <div style="font-size:34px">🔍</div>
+      <p>No encontramos ese producto en el catálogo de restricciones.<br>Probablemente sea de <b style="color:var(--verde-1)">importación libre</b> — verifícalo con logística.</p>
+    </div>
+  </section>
+
+  <!-- GLOSARIO -->
+  <section class="sec">
+    <h2>📖 Glosario de entidades</h2>
+    <p class="hint">Qué significa cada visto bueno cuando se lo mencionas al cliente.</p>
+    <div class="glos" id="glos"></div>
+  </section>
+
+  <footer>
+    <span>Arsenal de Importación · CDI — herramienta interna para el equipo de ventas.</span>
+    <span>Actualizado según tabla de vistos buenos vigente.</span>
+  </footer>
+
+</div>
+</main>
+
+<script>
+/* ---------- DATA ---------- */
+const N={V:'v',A:'a',R:'r',P:'p'};
+const STATUS={v:'Libre',a:'Requiere visto bueno',r:'No consolidable',p:'Prohibido'};
+const DATA=[
+  {t:'Higiene personal',d:'Jabón, shampoo, acondicionador, crema dental, desodorantes, enjuague bucal, blanqueamiento dental',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Producto regulado sanitariamente: no se consolida. Solo como importador directo con contenedor completo (desde $50.000 USD).',k:'jabon shampoo crema dental desodorante enjuague higiene'},
+  {t:'Cuidado de la piel',d:'Cremas hidratantes, protector solar, productos anti-edad, exfoliantes',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Cosmético regulado: no consolidable, requiere contenedor completo (desde $50.000 USD).',k:'crema piel protector solar anti-edad exfoliante cosmetico'},
+  {t:'Maquillaje',d:'Base, polvo compacto, pestañina, labial',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Cosmético: no se consolida, solo contenedor completo (desde $50.000 USD).',k:'maquillaje base polvo labial pestañina rimel cosmetico'},
+  {t:'Cuidado capilar',d:'Champú, acondicionador, tratamientos capilares, tintes para el cabello',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Regulado: no consolidable, contenedor completo (desde $50.000 USD).',k:'champu capilar cabello tinte tratamiento'},
+  {t:'Cuidado de las uñas',d:'Esmaltes, queratinas',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Cosmético regulado: no se consolida.',k:'uñas esmalte queratina'},
+  {t:'Fragancias',d:'Perfumes, colonias, splash',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Regulado sanitariamente: no consolidable, contenedor completo (desde $50.000 USD).',k:'perfume colonia splash fragancia aroma'},
+  {t:'Dispositivos de diagnóstico',d:'Kits de prueba rápida, reactivos de laboratorio',e:'INVIMA',n:N.R,req:'Dispositivo médico — registro INVIMA. No consolidable, requiere importador directo.',k:'diagnostico prueba rapida reactivo laboratorio test'},
+  {t:'Curación y tratamiento',d:'Vendajes, gasas, mascarillas faciales, guantes médicos',e:'INVIMA',n:N.R,req:'Dispositivo médico — registro INVIMA. No consolidable.',k:'vendaje gasa mascarilla guante medico curacion'},
+  {t:'Dispositivos médicos',d:'Gafas de lectura, juguetes sexuales, masajeadores corporales y faciales, equipos odontológicos',e:'INVIMA',n:N.R,req:'Dispositivo médico — registro INVIMA. No consolidable, requiere contenedor completo.',k:'gafas juguete sexual masajeador odontologico dispositivo medico'},
+  {t:'Monitoreo y control',d:'Termómetros, tensiómetros, oxímetros de pulso',e:'INVIMA',n:N.R,req:'Dispositivo médico — registro INVIMA. No consolidable.',k:'termometro tensiometro oximetro monitoreo salud'},
+  {t:'Asistencia y movilidad',d:'Sillas de ruedas, caminadores, muletas',e:'INVIMA',n:N.R,req:'Dispositivo médico — registro INVIMA. No consolidable.',k:'silla ruedas caminador muleta movilidad'},
+  {t:'Protección y prevención',d:'Preservativos, barreras de protección',e:'INVIMA',n:N.R,req:'Dispositivo médico — registro INVIMA. No consolidable.',k:'preservativo condon barrera proteccion'},
+  {t:'Cirugía y ortopedia',d:'Agujas y suturas, implantes quirúrgicos, prótesis',e:'INVIMA',n:N.R,req:'Dispositivo médico — registro INVIMA. No consolidable.',k:'aguja sutura implante protesis cirugia ortopedia'},
+  {t:'Productos de limpieza',d:'Detergentes, jabones de lavar, desinfectantes',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Regulado: no consolidable.',k:'detergente jabon lavar desinfectante limpieza aseo'},
+
+  {t:'Equipos eléctricos y electrónicos',d:'Aparatos de iluminación, motores, generadores, transformadores, dispositivos de control y protección',e:'RETIE',n:N.A,req:'Certificación RETIE (Reglamento Técnico de Instalaciones Eléctricas). Consolidable con el certificado.',k:'electrico motor generador transformador iluminacion control'},
+  {t:'Instalaciones eléctricas',d:'Lámparas, bombillos y todo tipo de luces para edificios, comercios y espacios públicos',e:'RETIE',n:N.A,req:'Certificación RETIE. Consolidable con el visto bueno.',k:'lampara bombillo luz instalacion electrica led'},
+  {t:'Seguridad eléctrica',d:'Interruptores, disyuntores, fusibles, protectores, pararrayos, protección contra sobretensiones',e:'RETIE',n:N.A,req:'Certificación RETIE. Consolidable con certificado.',k:'interruptor disyuntor fusible pararrayos sobretension seguridad electrica'},
+  {t:'Conexión y cableado',d:'Cables y conductores eléctricos, conectores, cableado estructurado',e:'RETIE',n:N.A,req:'Certificación RETIE. Consolidable con certificado.',k:'cable conductor conector cableado'},
+  {t:'Medida y control eléctrico',d:'Multímetros, analizadores, medidores de energía, sistemas de control y automatización',e:'RETIE',n:N.A,req:'Certificación RETIE. Consolidable con certificado.',k:'multimetro analizador medidor energia automatizacion'},
+
+  {t:'Aparatos de cocina',d:'Hornos, estufas, microondas',e:'SIC · IDEAM',n:N.A,req:'Certificado de conformidad de la SIC + estudios ambientales (IDEAM) / etiquetado de eficiencia energética.',k:'horno estufa microondas cocina electrodomestico'},
+  {t:'Refrigeración',d:'Refrigeradores, congeladores, aire acondicionado',e:'SIC · IDEAM',n:N.A,req:'Certificado de conformidad SIC + IDEAM (reglamento de etiquetado energético).',k:'nevera refrigerador congelador aire acondicionado refrigeracion'},
+  {t:'Lavado',d:'Lavadoras, secadoras',e:'SIC · IDEAM',n:N.A,req:'Certificado de conformidad SIC + IDEAM.',k:'lavadora secadora lavado'},
+  {t:'Aparatos de limpieza',d:'Aspiradoras, limpiadoras',e:'SIC · IDEAM',n:N.A,req:'Certificado de conformidad SIC + IDEAM.',k:'aspiradora limpiadora'},
+  {t:'Iluminación (electrodoméstico)',d:'Lámparas, focos, luminarias LED',e:'SIC · IDEAM',n:N.A,req:'Certificado de conformidad SIC + IDEAM (etiquetado energético).',k:'lampara foco luminaria led iluminacion'},
+  {t:'Entretenimiento',d:'Televisores, radios, equipos de sonido',e:'SIC · IDEAM',n:N.A,req:'Certificado de conformidad SIC + IDEAM.',k:'televisor tv radio sonido parlante entretenimiento'},
+  {t:'Climatización',d:'Aire acondicionado, ventiladores',e:'SIC · IDEAM',n:N.A,req:'Certificado de conformidad SIC + IDEAM.',k:'aire acondicionado ventilador climatizacion'},
+
+  {t:'Vajilla y utensilios de alimentos',d:'Platos, cubiertos y utensilios en contacto con alimentos',e:'NTC 1324',n:N.A,req:'Certificado de conformidad según NTC 1324.',k:'vajilla plato cubierto utensilio alimento'},
+  {t:'Cristalería para alimentos',d:'Vasos y cristalería en contacto con alimentos',e:'NTC 1325',n:N.A,req:'Certificado de conformidad según NTC 1325.',k:'cristaleria vaso copa vidrio alimento'},
+  {t:'Materiales en contacto con alimentos',d:'Empaques y materiales que tocan alimentos',e:'NTC 1553',n:N.A,req:'Certificado de conformidad según NTC 1553.',k:'material contacto empaque alimento'},
+
+  {t:'Juguetes para menores de 14',d:'Peluche, madera, plástico, con partes pequeñas, muñecos',e:'NTC · Etiquetado',n:N.A,req:'Certificado de conformidad según NTC + norma de etiquetado para juguetes.',k:'juguete peluche muñeco niño infantil plastico'},
+  {t:'Juguetes de peligro',d:'Armas de juguete, con punta o bordes afilados, con partes móviles',e:'NTC · Etiquetado',n:N.A,req:'Certificado de conformidad NTC + norma de etiquetado.',k:'juguete arma punta afilado movil peligro'},
+  {t:'Juguetes eléctricos',d:'Con baterías, cableado eléctrico o componentes electrónicos',e:'NTC · Etiquetado',n:N.A,req:'Certificado de conformidad NTC + etiquetado.',k:'juguete electrico bateria pilas electronico'},
+  {t:'Juguetes inflamables',d:'Globos, pelotas inflables, materiales inflamables',e:'NTC · Etiquetado',n:N.A,req:'Certificado de conformidad NTC + etiquetado.',k:'juguete globo pelota inflable inflamable'},
+  {t:'Juguetes con químicos',d:'Con pinturas, adhesivos o materiales químicos peligrosos, muñecos',e:'NTC · Etiquetado',n:N.A,req:'Certificado de conformidad NTC + etiquetado.',k:'juguete pintura adhesivo quimico muñeco'},
+  {t:'Artículos de fiesta y carnaval',d:'Globos, máscaras, disfraces, sombreros, luces y decoración. (Pirotécnicos requieren permiso especial)',e:'Cert. · Etiquetado',n:N.A,req:'Certificado de conformidad + norma de etiquetado. Los artículos pirotécnicos requieren permiso especial adicional.',k:'fiesta carnaval globo mascara disfraz decoracion pirotecnico'},
+
+  {t:'Artículos para vehículos',d:'Neumáticos, llantas, frenos, suspensión, iluminación, airbags, baterías, componentes de motor, accesorios',e:'NTC · ASNV',n:N.A,req:'Certificado de conformidad NTC + informe de pruebas de laboratorio + etiquetado. Algunos requieren permiso de la ASNV (Agencia Nacional de Seguridad Vial), certificación SCI y/o ACFA.',k:'vehiculo carro moto neumatico llanta freno suspension airbag bateria motor autoparte'},
+  {t:'Artículos para mascotas',d:'Alimentos, medicamentos, higiene, juguetes, collares, correas, jaulas, ropa',e:'ICA · SCV',n:N.A,req:'Según el producto: certificado de conformidad, permiso del ICA y/o certificación de la Sociedad Colombiana Veterinaria (SCV) para productos de salud animal.',k:'mascota perro gato alimento medicamento collar correa jaula juguete mascota'},
+  {t:'Equipos de tecnología',d:'Computadoras, celulares, tablets, audio/video, GPS, automatización, tecnología médica',e:'NTC · MINTIC',n:N.A,req:'Certificado de conformidad NTC + informe de pruebas de laboratorio. Algunos requieren permiso del MINTIC y certificación SCI para equipos de ingeniería y automatización.',k:'tecnologia computador celular telefono tablet camara gps audio video electronico'},
+  {t:'Sustancias que agotan la capa de ozono',d:'Ej: máquinas para hacer helado',e:'ANLA',n:N.A,req:'Visto bueno de la ANLA (Autoridad Nacional de Licencias Ambientales) por contener sustancias agotadoras de la capa de ozono.',k:'ozono refrigerante gas maquina helado ambiental anla'},
+  {t:'Artículos de vigilancia',d:'Cámaras, sensores, GPS, alarmas, radios, lectores de huella, detectores de metales, antivirus y seguridad informática',e:'SuperVigilancia',n:N.A,req:'Visto bueno de la Superintendencia de Vigilancia y Seguridad Privada.',k:'vigilancia camara sensor alarma gps radio huella detector metal antivirus firewall seguridad'},
+  {t:'Tintas',d:'Tintas en general',e:'NTC · INCOTEC',n:N.A,req:'Certificado de conformidad NTC + pruebas de laboratorio. Visto bueno de INCOTEC para tintas que se usarán en alimentos, cosméticos o farmacéuticos.',k:'tinta impresion incotec'},
+
+  {t:'Ropa y accesorios de vestir',d:'Ropa, calzado, telas, textiles, cuero, medias, ropa interior, fajas, ropa laboral',e:'Textiles',n:N.R,req:'Norma de etiquetado + declaración anticipada. Maneja umbrales altos y arancel del 35–40%: no viable en consolidado, solo con contenedor completo (desde $50.000 USD).',k:'ropa calzado tenis zapato tela textil cuero media interior faja uniforme vestido camisa pantalon'},
+  {t:'Marcas registradas',d:'Cualquier artículo con una marca registrada (Nike, Adidas, patentes, derechos de autor)',e:'PROHIBIDO',n:N.P,req:'PROHIBIDO. Importar mercancía con marca registrada sin autorización es contrabando e ilegal. No hay zona gris — no se trae bajo ninguna circunstancia.',k:'marca registrada nike adidas apple patente logo replica original falsificacion'}
+];
+
+const GLOS=[
+  ['INVIMA','Instituto Nacional de Vigilancia de Medicamentos y Alimentos','Regula alimentos, medicamentos, cosméticos y dispositivos médicos. Sus productos no se consolidan: requieren registro y contenedor completo.'],
+  ['RETIE','Reglamento Técnico de Instalaciones Eléctricas','Certificación obligatoria para todo lo eléctrico. Se consolida con el certificado.'],
+  ['SIC','Superintendencia de Industria y Comercio','Emite el certificado de conformidad para electrodomésticos y muchos productos de consumo.'],
+  ['IDEAM','Instituto de Hidrología, Meteorología y Estudios Ambientales','Interviene en el etiquetado de eficiencia energética de electrodomésticos.'],
+  ['NTC','Norma Técnica Colombiana','Estándar de calidad/seguridad. El “certificado de conformidad” demuestra que el producto la cumple.'],
+  ['ICA','Instituto Colombiano Agropecuario','Permiso para productos de mascotas, salud y alimentación animal.'],
+  ['MINTIC','Ministerio de Tecnologías de la Información','Permiso para ciertos equipos de telecomunicaciones y tecnología.'],
+  ['ANLA','Autoridad Nacional de Licencias Ambientales','Visto bueno ambiental, ej. productos con sustancias que agotan la capa de ozono.'],
+  ['ASNV','Agencia Nacional de Seguridad Vial','Permiso para ciertas autopartes y artículos de vehículos.'],
+  ['SuperVigilancia','Superintendencia de Vigilancia y Seguridad Privada','Autoriza cámaras, alarmas, GPS y equipos de seguridad.'],
+  ['INCOTEC','Instituto Colombiano de Normas Técnicas','Visto bueno para tintas usadas en alimentos, cosméticos o farmacéuticos.']
+];
+
+/* ---------- RENDER ---------- */
+const grid=document.getElementById('grid');
+const chevron='<svg viewBox="0 0 24 24" width="13" height="13"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function cardHTML(it,i){
+  return `<article class="card ${it.n}" data-n="${it.n}" data-i="${i}">
+    <div class="bar"></div>
+    <div class="bd">
+      <h4>${it.t}</h4>
+      <div class="det">${it.d||'—'}</div>
+      <div class="foot">
+        <span class="badge"><span class="sw"></span>${it.e}</span>
+        <span class="status">${STATUS[it.n]}</span>
+      </div>
+      <span class="togg">Ver requisito ${chevron}</span>
+      <div class="more">${it.req}</div>
+    </div>
+  </article>`;
+}
+grid.innerHTML=DATA.map(cardHTML).join('');
+
+document.getElementById('glos').innerHTML=GLOS.map(g=>
+  `<div class="gcard"><b>${g[0]}</b><span class="full">${g[1]}</span><p>${g[2]}</p></div>`).join('');
+
+// counts
+const counts={all:DATA.length,v:0,a:0,r:0,p:0};
+DATA.forEach(d=>counts[d.n]++);
+document.getElementById('c-all').textContent=counts.all;
+document.getElementById('c-v').textContent=counts.v;
+document.getElementById('c-a').textContent=counts.a;
+document.getElementById('c-r').textContent=counts.r;
+document.getElementById('c-p').textContent=counts.p;
+
+/* ---------- FILTER + SEARCH ---------- */
+let filter='all', term='';
+const q=document.getElementById('q'), clr=document.getElementById('clr');
+const empty=document.getElementById('empty'), shown=document.getElementById('shownCount');
+
+function apply(){
+  const cards=grid.querySelectorAll('.card');let vis=0;
+  const t=term.trim().toLowerCase();
+  cards.forEach(c=>{
+    const it=DATA[+c.dataset.i];
+    const okF=filter==='all'||c.dataset.n===filter;
+    const hay=(it.t+' '+it.d+' '+it.e+' '+it.k+' '+STATUS[it.n]).toLowerCase();
+    const okT=!t||hay.includes(t);
+    const show=okF&&okT;
+    c.style.display=show?'':'none';
+    if(show)vis++;
+  });
+  shown.textContent=vis;
+  empty.classList.toggle('on',vis===0);
+}
+q.addEventListener('input',()=>{term=q.value;clr.classList.toggle('on',!!q.value);apply()});
+clr.addEventListener('click',()=>{q.value='';term='';clr.classList.remove('on');apply();q.focus()});
+
+document.getElementById('chips').addEventListener('click',e=>{
+  const chip=e.target.closest('.chip');if(!chip)return;
+  document.querySelectorAll('.chip').forEach(c=>c.dataset.on='0');
+  chip.dataset.on='1';filter=chip.dataset.f;apply();
+});
+
+grid.addEventListener('click',e=>{
+  const t=e.target.closest('.togg');if(!t)return;
+  t.closest('.card').classList.toggle('open');
+});
+
+apply();
+
+/* ---------- COPY MESSAGE ---------- */
+const copyBtn=document.getElementById('copyMsg');
+copyBtn.addEventListener('click',async()=>{
+  const txt=document.getElementById('msgText').innerText;
+  try{await navigator.clipboard.writeText(txt);}catch(e){
+    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+  }
+  const old=copyBtn.innerHTML;
+  copyBtn.classList.add('ok');
+  copyBtn.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 13l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>¡Copiado!';
+  setTimeout(()=>{copyBtn.classList.remove('ok');copyBtn.innerHTML=old;},1800);
+});
+
+/* ---------- THEME ---------- */
+const root=document.documentElement, tb=document.getElementById('theme');
+const saved=localStorage.getItem('arsenal-theme');if(saved)root.dataset.theme=saved;
+tb.addEventListener('click',()=>{
+  const nx=root.dataset.theme==='dark'?'light':'dark';
+  root.dataset.theme=nx;localStorage.setItem('arsenal-theme',nx);
+});
+
+/* keyboard: focus search on / */
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}
+});
+</script>
+</body>
+</html>
