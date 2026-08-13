@@ -322,7 +322,7 @@ footer{margin:50px 0 30px;padding-top:24px;border-top:1px solid var(--line-2);co
 <script>
 /* ---------- DATA ---------- */
 const N={V:'v',A:'a',R:'r',P:'p'};
-const STATUS={v:'Libre',a:'Requiere visto bueno',r:'No consolidable',p:'Prohibido'};
+const STATUS={v:'Sí · libre',a:'Sí · requiere visto bueno',r:'No consolidable',p:'Prohibido'};
 const DATA=[
   {t:'Higiene personal',d:'Jabón, shampoo, acondicionador, crema dental, desodorantes, enjuague bucal, blanqueamiento dental',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Producto regulado sanitariamente: no se consolida. Solo como importador directo con contenedor completo (desde $50.000 USD).',k:'jabon shampoo crema dental desodorante enjuague higiene'},
   {t:'Cuidado de la piel',d:'Cremas hidratantes, protector solar, productos anti-edad, exfoliantes',e:'INVIMA',n:N.R,req:'Registro sanitario INVIMA. Cosmético regulado: no consolidable, requiere contenedor completo (desde $50.000 USD).',k:'crema piel protector solar anti-edad exfoliante cosmetico'},
@@ -427,14 +427,28 @@ let filter='all', term='';
 const q=document.getElementById('q'), clr=document.getElementById('clr');
 const empty=document.getElementById('empty'), shown=document.getElementById('shownCount');
 
+// normaliza: minúsculas + quita tildes/acentos
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+// recorta plural simple (camaras->camara, televisores->televisor)
+function stem(w){return w.length>4?w.replace(/(es|s)$/,''):w;}
+// coincide token a token: frase exacta o palabra completa (tolerando plurales/tildes)
+function matchTerm(hay,t){
+  if(!t)return true;
+  const wstems=hay.split(/[^a-z0-9]+/).filter(Boolean).map(stem);
+  return t.split(/\s+/).filter(Boolean).every(tok=>{
+    if(hay.includes(tok))return true;
+    const st=stem(tok);
+    return wstems.some(ws=>ws.startsWith(st));
+  });
+}
 function apply(){
   const cards=grid.querySelectorAll('.card');let vis=0;
-  const t=term.trim().toLowerCase();
+  const t=norm(term.trim());
   cards.forEach(c=>{
     const it=DATA[+c.dataset.i];
     const okF=filter==='all'||c.dataset.n===filter;
-    const hay=(it.t+' '+it.d+' '+it.e+' '+it.k+' '+STATUS[it.n]).toLowerCase();
-    const okT=!t||hay.includes(t);
+    const hay=norm(it.t+' '+it.d+' '+it.e+' '+it.k+' '+STATUS[it.n]);
+    const okT=matchTerm(hay,t);
     const show=okF&&okT;
     c.style.display=show?'':'none';
     if(show)vis++;
