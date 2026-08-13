@@ -188,6 +188,21 @@ h1 .grad{background:linear-gradient(100deg,var(--cdi-2),var(--gold));-webkit-bac
 .verdict h3 #vterm{color:var(--verde-1);text-transform:capitalize}
 .verdict p{margin:0;font-size:13.5px;color:var(--muted);max-width:64ch;line-height:1.6}
 
+/* banner de veredicto instantáneo */
+.banner{display:none;margin:16px 0 0;padding:16px 18px;border-radius:16px;border:1px solid var(--line);
+  background:var(--panel);box-shadow:var(--shadow);align-items:center;gap:15px}
+.banner.on{display:flex}
+.banner .bic{font-size:28px;line-height:1;flex-shrink:0}
+.banner .btxt{flex:1;min-width:0}
+.banner .bhead{font-size:18px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.banner .bsub{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
+.banner .bpill{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;color:#fff}
+.banner.v{border-color:rgba(53,196,106,.5)} .banner.v .bpill{background:linear-gradient(var(--verde-1),var(--verde-2))} .banner.v .bhead{color:var(--verde-1)}
+.banner.a{border-color:rgba(245,182,66,.55)} .banner.a .bpill{background:linear-gradient(var(--amber-1),var(--amber-2));color:#3a2a06} .banner.a .bhead{color:var(--amber-2)}
+.banner.r{border-color:rgba(240,96,60,.55)} .banner.r .bpill{background:linear-gradient(var(--rojo-1),var(--rojo-2))} .banner.r .bhead{color:var(--rojo-1)}
+.banner.p{border-color:rgba(194,65,12,.6)} .banner.p .bpill{background:linear-gradient(var(--prohib-1),var(--prohib-2))} .banner.p .bhead{color:var(--prohib-1)}
+.banner.m .bpill{background:linear-gradient(var(--cdi-2),var(--cdi))} .banner.m .bhead{color:var(--cdi-2)}
+
 /* verde explainer */
 .vexpl{border:1px solid rgba(53,196,106,.3);background:linear-gradient(180deg,rgba(22,163,74,.08),var(--panel-2));
   border-radius:var(--radius-sm);padding:18px 20px;margin-top:16px;display:flex;gap:14px;align-items:flex-start}
@@ -254,6 +269,8 @@ footer{margin:50px 0 30px;padding-top:24px;border-top:1px solid var(--line-2);co
       <span class="chip" data-f="p"><span class="sw" style="background:var(--prohib-1)"></span>Prohibido <span class="n" id="c-p">0</span></span>
     </div>
 
+    <div class="banner" id="banner" aria-live="polite"></div>
+
     <div class="legend">
       <div class="leg v"><b><span class="em">🟢</span> Libre</b><small>Importable sin barreras regulatorias. Todo lo que no aparezca en esta lista.</small></div>
       <div class="leg a"><b><span class="em">🟡</span> Visto bueno</b><small>Se puede importar, pero necesita una certificación o permiso antes de nacionalizar.</small></div>
@@ -268,9 +285,9 @@ footer{margin:50px 0 30px;padding-top:24px;border-top:1px solid var(--line-2);co
     <p class="hint">Los tres casos que más aparecen en cierre. Aquí no hay zona gris.</p>
     <div class="danger">
       <div class="dcard">
-        <h3>Textiles <span class="tag">No consolidable</span></h3>
-        <p>Tenis, calzado, ropa, accesorios. Aranceles muy altos (35–40%) y nacionalización especial. Solo viable con contenedor completo.</p>
-        <div class="min">Inversión mínima: $50.000 USD (mercancía + impuestos + logística)</div>
+        <h3>Ropa y calzado <span class="tag">No consolidable</span></h3>
+        <p>Ropa, calzado y prendas terminadas: aranceles muy altos (35–40%) y umbrales especiales. <b>Solo se pueden importar telas por rollos</b> — no ropa terminada.</p>
+        <div class="min">Prendas terminadas: solo con contenedor completo (desde $50.000 USD)</div>
       </div>
       <div class="dcard">
         <h3>Regulados sanitariamente <span class="tag">No consolidable</span></h3>
@@ -305,14 +322,6 @@ footer{margin:50px 0 30px;padding-top:24px;border-top:1px solid var(--line-2);co
     </div>
 
     <div class="grid" id="grid"></div>
-    <div class="verdict" id="empty">
-      <div class="vic">✅</div>
-      <div>
-        <span class="vtag">Sí se puede</span>
-        <h3><span id="vterm">Ese producto</span> es de importación libre</h3>
-        <p>No aparece entre los productos regulados ni restringidos: no necesita un visto bueno especial y se puede importar en consolidado. Confírmalo con logística antes de prometer plazos o costos.</p>
-      </div>
-    </div>
   </section>
 
   <!-- GLOSARIO -->
@@ -382,7 +391,8 @@ const DATA=[
   {t:'Artículos de vigilancia',d:'Cámaras, sensores, GPS, alarmas, radios, lectores de huella, detectores de metales, antivirus y seguridad informática',e:'SuperVigilancia',n:N.A,req:'Visto bueno de la Superintendencia de Vigilancia y Seguridad Privada.',k:'vigilancia camara sensor alarma gps radio huella detector metal antivirus firewall seguridad'},
   {t:'Tintas',d:'Tintas en general',e:'NTC · INCOTEC',n:N.A,req:'Certificado de conformidad NTC + pruebas de laboratorio. Visto bueno de INCOTEC para tintas que se usarán en alimentos, cosméticos o farmacéuticos.',k:'tinta impresion incotec'},
 
-  {t:'Ropa y accesorios de vestir',d:'Ropa, calzado, telas, textiles, cuero, medias, ropa interior, fajas, ropa laboral',e:'Textiles',n:N.R,req:'Norma de etiquetado + declaración anticipada. Maneja umbrales altos y arancel del 35–40%: no viable en consolidado, solo con contenedor completo (desde $50.000 USD).',k:'ropa calzado tenis zapato tela textil cuero media interior faja uniforme vestido camisa pantalon'},
+  {t:'Ropa, calzado y prendas terminadas',d:'Camisas, pantalones, vestidos, tenis, zapatos, ropa interior, fajas, medias, ropa laboral, cuero',e:'No permitido',n:N.R,req:'La ropa y el calzado TERMINADO no se traen en consolidado: arancel del 35–40% y umbrales altos. Solo con contenedor completo. En textiles, únicamente se pueden importar telas por rollos.',k:'ropa calzado tenis zapato zapatilla prenda cuero media interior faja uniforme vestido camisa pantalon blusa chaqueta buzo short falda'},
+  {t:'Telas en rollo',d:'Telas y tejidos importados por rollos (no prendas terminadas)',e:'Textil · en rollo',n:N.A,req:'Sí se puede, pero SOLO telas por rollos — no prendas ni ropa terminada. Aplica norma de etiquetado y declaración de importación.',k:'tela telas rollo rollos textil tejido algodon poliester lino tul dril lycra gabardina metro yarda fabric'},
   {t:'Marcas registradas',d:'Cualquier artículo con una marca registrada (Nike, Adidas, patentes, derechos de autor)',e:'PROHIBIDO',n:N.P,req:'PROHIBIDO. Importar mercancía con marca registrada sin autorización es contrabando e ilegal. No hay zona gris — no se trae bajo ninguna circunstancia.',k:'marca registrada nike adidas apple patente logo replica original falsificacion'}
 ];
 
@@ -436,7 +446,7 @@ document.getElementById('c-p').textContent=counts.p;
 /* ---------- FILTER + SEARCH ---------- */
 let filter='all', term='';
 const q=document.getElementById('q'), clr=document.getElementById('clr');
-const empty=document.getElementById('empty'), shown=document.getElementById('shownCount');
+const shown=document.getElementById('shownCount'), banner=document.getElementById('banner');
 
 // normaliza: minúsculas + quita tildes/acentos
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
@@ -452,25 +462,53 @@ function matchTerm(hay,t){
     return wstems.some(ws=>ws.startsWith(st));
   });
 }
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const VIC={v:'✅',a:'🟡',r:'🔴',p:'⛔'};
+const VHEAD={v:'Sí se puede — importación libre',a:'Sí — con visto bueno',r:'No en consolidado',p:'No — prohibido'};
+const VPILL={v:'Libre',a:'Con visto bueno',r:'Solo contenedor',p:'Prohibido'};
+function renderBanner(items){
+  const tt=term.trim();
+  banner.className='banner';
+  if(!tt){return;}
+  banner.classList.add('on');
+  if(items.length===0){
+    banner.classList.add('v');
+    banner.innerHTML='<span class="bic">✅</span><div class="btxt">'+
+      '<div class="bhead"><span class="bpill">Libre</span> Sí se puede — importación libre</div>'+
+      '<div class="bsub">“'+esc(tt)+'” no está entre los productos regulados ni restringidos. Confírmalo con logística antes de prometer plazos.</div></div>';
+    return;
+  }
+  const levels=[...new Set(items.map(i=>i.n))];
+  if(levels.length===1){
+    const lv=levels[0];banner.classList.add(lv);
+    const ents=[...new Set(items.map(i=>i.e))].slice(0,3).join(' · ');
+    banner.innerHTML='<span class="bic">'+VIC[lv]+'</span><div class="btxt">'+
+      '<div class="bhead"><span class="bpill">'+VPILL[lv]+'</span> '+VHEAD[lv]+'</div>'+
+      '<div class="bsub">'+items.length+' resultado'+(items.length>1?'s':'')+
+      (lv==='a'?(' · visto bueno de: '+esc(ents)):(lv==='r'?' · solo con contenedor completo':''))+
+      '. Mira el detalle abajo.</div></div>';
+    return;
+  }
+  banner.classList.add('m');
+  const counts={};items.forEach(i=>counts[i.n]=(counts[i.n]||0)+1);
+  const parts=['v','a','r','p'].filter(l=>counts[l]).map(l=>VIC[l]+' '+counts[l]+' '+VPILL[l].toLowerCase());
+  banner.innerHTML='<span class="bic">🔎</span><div class="btxt">'+
+    '<div class="bhead"><span class="bpill">Depende del tipo</span> Hay varios casos</div>'+
+    '<div class="bsub">'+parts.join('&nbsp;&nbsp;·&nbsp;&nbsp;')+'. Revisa cuál aplica abajo.</div></div>';
+}
 function apply(){
-  const cards=grid.querySelectorAll('.card');let vis=0;
+  const cards=grid.querySelectorAll('.card');const items=[];
   const t=norm(term.trim());
   cards.forEach(c=>{
     const it=DATA[+c.dataset.i];
     const okF=filter==='all'||c.dataset.n===filter;
     const hay=norm(it.t+' '+it.d+' '+it.e+' '+it.k+' '+STATUS[it.n]);
-    const okT=matchTerm(hay,t);
-    const show=okF&&okT;
+    const show=okF&&matchTerm(hay,t);
     c.style.display=show?'':'none';
-    if(show)vis++;
+    if(show)items.push(it);
   });
-  shown.textContent=vis;
-  const nores=vis===0;
-  empty.classList.toggle('on',nores);
-  if(nores){
-    const tt=term.trim();
-    document.getElementById('vterm').textContent=tt?('“'+tt+'”'):'Ese producto';
-  }
+  shown.textContent=items.length;
+  renderBanner(items);
 }
 q.addEventListener('input',()=>{term=q.value;clr.classList.toggle('on',!!q.value);apply()});
 clr.addEventListener('click',()=>{q.value='';term='';clr.classList.remove('on');apply();q.focus()});
